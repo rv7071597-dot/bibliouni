@@ -1,0 +1,54 @@
+erDiagram
+    CATEGORIAS ||--o{ LIBROS : "clasifica (1:N)"
+    LIBROS ||--o{ PRESTAMOS : "se presta (1:N)"
+    USUARIOS ||--o{ PRESTAMOS : "solicita (1:N)"
+    USUARIOS }o--o{ ROLES : "usuario_roles (M:N)"
+    USUARIOS ||--o{ REFRESH_TOKENS : "tiene (1:N)"
+
+    USUARIOS {
+        bigint id PK
+        varchar nombre
+        varchar email UK
+        varchar password
+        varchar codigo_universitario UK
+        boolean activo
+        datetime fecha_registro
+    }
+    ROLES {
+        bigint id PK
+        varchar nombre UK
+    }
+    CATEGORIAS {
+        bigint id PK
+        varchar nombre UK
+        varchar descripcion
+    }
+    LIBROS {
+        bigint id PK
+        varchar isbn UK
+        varchar titulo
+        varchar autor
+        varchar editorial
+        int anio_publicacion
+        int ejemplares_totales
+        int ejemplares_disponibles
+        bigint categoria_id FK
+        bigint version
+    }
+    PRESTAMOS {
+        bigint id PK
+        bigint usuario_id FK
+        bigint libro_id FK
+        date fecha_prestamo
+        date fecha_limite
+        date fecha_devolucion
+        varchar estado
+    }
+    REFRESH_TOKENS {
+        bigint id PK
+        varchar token UK
+        bigint usuario_id FK
+        datetime fecha_expiracion
+        boolean revocado
+    }
+
